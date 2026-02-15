@@ -1,0 +1,56 @@
+# InputBuffer
+
+macOS メニューバー常駐のテキスト入力バッファ。**Ctrl を素早く2回押す**とフローティングウィンドウが開き、テキストを入力して**閉じると自動でクリップボードにコピー**されます。
+
+## なぜ必要か
+
+- **日本語入力の補助** — ターミナルや一部の CLI ツールは日本語 IME との相性が悪く、変換中の表示が崩れたり未確定文字列が正しく扱えないことがあります。InputBuffer で事前にテキストを組み立ててからペーストすれば、こうした問題を回避できます。
+- **AI プロンプトの推敲** — Claude Code などの CLI 系 AI エージェントにプロンプトを送る前に、InputBuffer 上で内容を確認・編集できます。書き捨てのワンライナーではなく、練り上げたプロンプトを送れます。
+- **過去の入力の再利用** — すべての入力履歴が自動保存されます。次回入力時に fzf ライクなあいまい検索でゴーストテキストとして候補が表示され、Tab で即座に確定できます。
+
+## 主な機能
+
+| 操作 | 動作 |
+|---|---|
+| **Ctrl×2** | バッファを開く / 閉じる（クリップボードにコピー、次回復元） |
+| **Escape** | バッファを閉じる（クリップボードにコピー、次回は空） |
+| **Tab** | ゴーストテキスト（補完候補）を確定 |
+| **Up / Ctrl-P** | 前の候補に切り替え |
+| **Down / Ctrl-N** | 次の候補に切り替え |
+| **Cmd+V/C/X/A/Z** | ペースト / コピー / カット / 全選択 / アンドゥ |
+
+- IME の状態に応じてカーソル色が変化（英数: シアン、日本語: オレンジ）
+- 入力履歴は `~/Dropbox/inputbuffer/` にタイムスタンプ付きテキストファイルとして保存
+
+## ビルドと実行
+
+```bash
+swift build
+.build/debug/InputBuffer
+```
+
+**動作要件**: macOS 13 (Ventura) 以降、Swift 5.9+
+
+**フォント**: [UDEV Gothic NF](https://github.com/yuru7/udev-gothic) をインストールすると最適な表示になります（未インストール時はシステム等幅フォントにフォールバック）。
+
+## 権限設定
+
+初回起動時に **入力監視** の許可が必要です。
+
+**システム設定 → プライバシーとセキュリティ → 入力監視** から InputBuffer（またはターミナルアプリ）を許可してください。この権限がないとグローバルホットキー（Ctrl×2）が動作しません。
+
+## アーキテクチャ
+
+AppKit ベースのメニューバーアプリ（`LSUIElement=true`）。SwiftUI `@main App` ではなく `NSApplication` を直接制御しています。
+
+```
+main.swift → AppDelegate → KeyMonitor (CGEventTap)
+                          → WindowManager → FloatingPanel (NSPanel)
+                                          → ContentView (SwiftUI)
+                                              → BufferTextView (NSTextView)
+                          → HistoryStore → FuzzyMatcher
+```
+
+## ライセンス
+
+MIT
