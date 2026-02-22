@@ -20,8 +20,7 @@ struct BufferTextView: NSViewRepresentable {
 
         let textView = BufferNSTextView()
         textView.delegate = context.coordinator
-        let font = NSFont(name: "UDEV Gothic NF", size: 20)
-            ?? NSFont.monospacedSystemFont(ofSize: 20, weight: .regular)
+        let font = Config.shared.nsFont
         textView.font = font
         textView.textColor = .white
         textView.backgroundColor = .clear
@@ -142,7 +141,7 @@ struct BufferTextView: NSViewRepresentable {
             defer { updatingGhost = false }
 
             let storage = textView.textStorage!
-            let font = textView.font ?? NSFont.monospacedSystemFont(ofSize: 20, weight: .regular)
+            let font = textView.font ?? Config.shared.nsFont
             let whiteAttr: [NSAttributedString.Key: Any] = [
                 .foregroundColor: NSColor.white, .font: font
             ]
@@ -224,7 +223,7 @@ struct BufferTextView: NSViewRepresentable {
             matches = []
             matchIndex = -1
 
-            let font = textView.font ?? NSFont.monospacedSystemFont(ofSize: 20, weight: .regular)
+            let font = textView.font ?? Config.shared.nsFont
             let storage = textView.textStorage!
             let normalAttr: [NSAttributedString.Key: Any] = [
                 .foregroundColor: NSColor.white,

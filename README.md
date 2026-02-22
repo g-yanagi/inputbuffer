@@ -20,7 +20,7 @@ macOS メニューバー常駐のテキスト入力バッファ。**Ctrl を素�
 | **Cmd+V/C/X/A/Z** | ペースト / コピー / カット / 全選択 / アンドゥ |
 
 - IME の状態に応じてカーソル色が変化（英数: シアン、日本語: オレンジ）
-- 入力履歴は `~/Dropbox/inputbuffer/` にタイムスタンプ付きテキストファイルとして保存
+- 入力履歴は `~/Dropbox/inputbuffer/` にタイムスタンプ付きテキストファイルとして保存（設定で変更可）
 
 ## ビルドと実行
 
@@ -29,9 +29,38 @@ swift build
 .build/debug/InputBuffer
 ```
 
+### .app バンドルの作成
+
+```bash
+./scripts/build-app.sh
+open .build/InputBuffer.app
+```
+
+Release ビルドした実行ファイルを `.app` バンドルとして `.build/InputBuffer.app` に配置します。`/Applications` にコピーすれば Spotlight やランチャーから起動できます。
+
 **動作要件**: macOS 13 (Ventura) 以降、Swift 5.9+
 
 **フォント**: [UDEV Gothic NF](https://github.com/yuru7/udev-gothic) をインストールすると最適な表示になります（未インストール時はシステム等幅フォントにフォールバック）。
+
+## 設定
+
+`~/.config/inputbuffer/config.json` にファイルを置くことで動作をカスタマイズできます。ファイルが存在しない場合はデフォルト値が使われます。
+
+```json
+{
+  "historyDirectory": "~/Dropbox/inputbuffer",
+  "fontName": "UDEV Gothic NF",
+  "fontSize": 20
+}
+```
+
+| キー | 説明 | デフォルト |
+|---|---|---|
+| `historyDirectory` | 履歴ファイルの保存先（`~` 展開可） | `~/Dropbox/inputbuffer` |
+| `fontName` | テキストバッファのフォント名 | `UDEV Gothic NF` |
+| `fontSize` | フォントサイズ（pt） | `20` |
+
+フォント名が無効な場合はシステム等幅フォントにフォールバックします。JSON が不正な場合はすべてデフォルト値で起動します。
 
 ## 権限設定
 

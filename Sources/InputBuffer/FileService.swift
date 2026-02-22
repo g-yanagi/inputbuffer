@@ -1,10 +1,7 @@
 import Foundation
 
 enum FileService {
-    private static let directoryURL: URL = {
-        FileManager.default.homeDirectoryForCurrentUser
-            .appendingPathComponent("Dropbox/inputbuffer")
-    }()
+    private static let directoryURL: URL = Config.shared.historyDirectoryURL
 
     static func save(_ text: String, historyStore: HistoryStore? = nil) {
         let fm = FileManager.default

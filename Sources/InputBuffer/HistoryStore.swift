@@ -3,10 +3,7 @@ import Foundation
 final class HistoryStore: ObservableObject {
     @Published private(set) var entries: [String] = []
 
-    private static let directoryURL: URL = {
-        FileManager.default.homeDirectoryForCurrentUser
-            .appendingPathComponent("Dropbox/inputbuffer")
-    }()
+    private static let directoryURL: URL = Config.shared.historyDirectoryURL
 
     init() {
         loadAll()
