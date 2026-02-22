@@ -50,7 +50,8 @@ Release ビルドした実行ファイルを `.app` バンドルとして `.buil
 {
   "historyDirectory": "~/Dropbox/inputbuffer",
   "fontName": "UDEV Gothic NF",
-  "fontSize": 20
+  "fontSize": 20,
+  "backgroundOpacity": 0.7
 }
 ```
 
@@ -59,6 +60,7 @@ Release ビルドした実行ファイルを `.app` バンドルとして `.buil
 | `historyDirectory` | 履歴ファイルの保存先（`~` 展開可） | `~/Dropbox/inputbuffer` |
 | `fontName` | テキストバッファのフォント名 | `UDEV Gothic NF` |
 | `fontSize` | フォントサイズ（pt） | `20` |
+| `backgroundOpacity` | 背景の不透明度（`0.0`〜`1.0`） | `0.7` |
 
 フォント名が無効な場合はシステム等幅フォントにフォールバックします。JSON が不正な場合はすべてデフォルト値で起動します。
 

@@ -5,6 +5,7 @@ struct Config: Codable {
     var historyDirectory: String
     var fontName: String
     var fontSize: CGFloat
+    var backgroundOpacity: Double
 
     static let shared: Config = {
         let configPath = FileManager.default.homeDirectoryForCurrentUser
@@ -19,11 +20,13 @@ struct Config: Codable {
     init(
         historyDirectory: String = "~/Dropbox/inputbuffer",
         fontName: String = "UDEV Gothic NF",
-        fontSize: CGFloat = 20
+        fontSize: CGFloat = 20,
+        backgroundOpacity: Double = 0.7
     ) {
         self.historyDirectory = historyDirectory
         self.fontName = fontName
         self.fontSize = fontSize
+        self.backgroundOpacity = min(max(backgroundOpacity, 0), 1)
     }
 
     var historyDirectoryURL: URL {

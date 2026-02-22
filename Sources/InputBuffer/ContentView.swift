@@ -28,7 +28,11 @@ struct ContentView: View {
             .padding(.bottom, 12)
         }
         .background(
-            VisualEffectBlur(material: .hudWindow, blendingMode: .behindWindow)
+            VisualEffectBlur(
+                material: .hudWindow,
+                blendingMode: .behindWindow,
+                opacity: Config.shared.backgroundOpacity
+            )
         )
         .clipShape(RoundedRectangle(cornerRadius: 10))
     }
@@ -37,14 +41,18 @@ struct ContentView: View {
 struct VisualEffectBlur: NSViewRepresentable {
     let material: NSVisualEffectView.Material
     let blendingMode: NSVisualEffectView.BlendingMode
+    var opacity: Double = 1.0
 
     func makeNSView(context: Context) -> NSVisualEffectView {
         let view = NSVisualEffectView()
         view.material = material
         view.blendingMode = blendingMode
         view.state = .active
+        view.alphaValue = CGFloat(opacity)
         return view
     }
 
-    func updateNSView(_ nsView: NSVisualEffectView, context: Context) {}
+    func updateNSView(_ nsView: NSVisualEffectView, context: Context) {
+        nsView.alphaValue = CGFloat(opacity)
+    }
 }
