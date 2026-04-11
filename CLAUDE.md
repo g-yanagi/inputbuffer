@@ -4,13 +4,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What This Is
 
-InputBuffer is a macOS menu bar utility (Swift/AppKit + SwiftUI). Double-tap Ctrl to open a floating text buffer; press Escape to close it and copy contents to clipboard. Text is volatile (cleared on each open).
+QuickMemo is a macOS menu bar utility (Swift/AppKit + SwiftUI). Double-tap Ctrl to open a floating text buffer; press Escape to close it and copy contents to clipboard. Text is volatile (cleared on each open).
 
 ## Build & Run
 
 ```bash
 swift build
-.build/debug/InputBuffer
+.build/debug/QuickMemo
 ```
 
 No tests exist yet. No linter is configured.

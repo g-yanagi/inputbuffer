@@ -3,11 +3,11 @@
 <plist version="1.0">
 <dict>
     <key>CFBundleIdentifier</key>
-    <string>com.inputbuffer.app</string>
+    <string>com.quickmemo.app</string>
     <key>CFBundleName</key>
-    <string>InputBuffer</string>
+    <string>QuickMemo</string>
     <key>CFBundleDisplayName</key>
-    <string>InputBuffer</string>
+    <string>QuickMemo</string>
     <key>CFBundleVersion</key>
     <string>1.0</string>
     <key>CFBundleShortVersionString</key>

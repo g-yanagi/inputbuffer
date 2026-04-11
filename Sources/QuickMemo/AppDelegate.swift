@@ -18,7 +18,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if let button = statusItem.button {
             button.image = NSImage(
                 systemSymbolName: "text.cursor",
-                accessibilityDescription: "InputBuffer"
+                accessibilityDescription: "QuickMemo"
             )
         }
 
@@ -33,7 +33,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         menu.addItem(.separator())
         menu.addItem(
             NSMenuItem(
-                title: "Quit InputBuffer",
+                title: "Quit QuickMemo",
                 action: #selector(quitApp),
                 keyEquivalent: "q"
             )

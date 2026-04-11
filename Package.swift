@@ -3,14 +3,14 @@
 import PackageDescription
 
 let package = Package(
-    name: "InputBuffer",
+    name: "QuickMemo",
     platforms: [
         .macOS(.v13)
     ],
     targets: [
         .executableTarget(
-            name: "InputBuffer",
-            path: "Sources/InputBuffer",
+            name: "QuickMemo",
+            path: "Sources/QuickMemo",
             linkerSettings: [
                 .unsafeFlags([
                     "-Xlinker", "-sectcreate",

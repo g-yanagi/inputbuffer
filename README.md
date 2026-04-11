@@ -1,11 +1,11 @@
-# InputBuffer
+# QuickMemo
 
 macOS メニューバー常駐のテキスト入力バッファ。**Ctrl を素早く2回押す**とフローティングウィンドウが開き、テキストを入力して**閉じると自動でクリップボードにコピー**されます。
 
 ## なぜ必要か
 
-- **日本語入力の補助** — ターミナルや一部の CLI ツールは日本語 IME との相性が悪く、変換中の表示が崩れたり未確定文字列が正しく扱えないことがあります。InputBuffer で事前にテキストを組み立ててからペーストすれば、こうした問題を回避できます。
-- **AI プロンプトの推敲** — Claude Code などの CLI 系 AI エージェントにプロンプトを送る前に、InputBuffer 上で内容を確認・編集できます。書き捨てのワンライナーではなく、練り上げたプロンプトを送れます。
+- **日本語入力の補助** — ターミナルや一部の CLI ツールは日本語 IME との相性が悪く、変換中の表示が崩れたり未確定文字列が正しく扱えないことがあります。QuickMemo で事前にテキストを組み立ててからペーストすれば、こうした問題を回避できます。
+- **AI プロンプトの推敲** — Claude Code などの CLI 系 AI エージェントにプロンプトを送る前に、QuickMemo 上で内容を確認・編集できます。書き捨てのワンライナーではなく、練り上げたプロンプトを送れます。
 - **過去の入力の再利用** — すべての入力履歴が自動保存されます。次回入力時に fzf ライクなあいまい検索でゴーストテキストとして候補が表示され、Tab で即座に確定できます。
 
 ## 主な機能
@@ -20,23 +20,23 @@ macOS メニューバー常駐のテキスト入力バッファ。**Ctrl を素�
 | **Cmd+V/C/X/A/Z** | ペースト / コピー / カット / 全選択 / アンドゥ |
 
 - IME の状態に応じてカーソル色が変化（英数: シアン、日本語: オレンジ）
-- 入力履歴は `~/Dropbox/inputbuffer/` にタイムスタンプ付きテキストファイルとして保存（設定で変更可）
+- 入力履歴は `~/Dropbox/quickmemo/` にタイムスタンプ付きテキストファイルとして保存（設定で変更可）
 
 ## ビルドと実行
 
 ```bash
 swift build
-.build/debug/InputBuffer
+.build/debug/QuickMemo
 ```
 
 ### .app バンドルの作成
 
 ```bash
 ./scripts/build-app.sh
-open .build/InputBuffer.app
+open .build/QuickMemo.app
 ```
 
-Release ビルドした実行ファイルを `.app` バンドルとして `.build/InputBuffer.app` に配置します。`/Applications` にコピーすれば Spotlight やランチャーから起動できます。
+Release ビルドした実行ファイルを `.app` バンドルとして `.build/QuickMemo.app` に配置します。`/Applications` にコピーすれば Spotlight やランチャーから起動できます。
 
 **動作要件**: macOS 13 (Ventura) 以降、Swift 5.9+
 
@@ -44,11 +44,11 @@ Release ビルドした実行ファイルを `.app` バンドルとして `.buil
 
 ## 設定
 
-`~/.config/inputbuffer/config.json` にファイルを置くことで動作をカスタマイズできます。ファイルが存在しない場合はデフォルト値が使われます。
+`~/.config/quickmemo/config.json` にファイルを置くことで動作をカスタマイズできます。ファイルが存在しない場合はデフォルト値が使われます。
 
 ```json
 {
-  "historyDirectory": "~/Dropbox/inputbuffer",
+  "historyDirectory": "~/Dropbox/quickmemo",
   "fontName": "UDEV Gothic NF",
   "fontSize": 20,
   "backgroundOpacity": 0.7
@@ -57,7 +57,7 @@ Release ビルドした実行ファイルを `.app` バンドルとして `.buil
 
 | キー | 説明 | デフォルト |
 |---|---|---|
-| `historyDirectory` | 履歴ファイルの保存先（`~` 展開可） | `~/Dropbox/inputbuffer` |
+| `historyDirectory` | 履歴ファイルの保存先（`~` 展開可） | `~/Dropbox/quickmemo` |
 | `fontName` | テキストバッファのフォント名 | `UDEV Gothic NF` |
 | `fontSize` | フォントサイズ（pt） | `20` |
 | `backgroundOpacity` | 背景の不透明度（`0.0`〜`1.0`） | `0.7` |
@@ -68,7 +68,7 @@ Release ビルドした実行ファイルを `.app` バンドルとして `.buil
 
 初回起動時に **入力監視** の許可が必要です。
 
-**システム設定 → プライバシーとセキュリティ → 入力監視** から InputBuffer（またはターミナルアプリ）を許可してください。この権限がないとグローバルホットキー（Ctrl×2）が動作しません。
+**システム設定 → プライバシーとセキュリティ → 入力監視** から QuickMemo（またはターミナルアプリ）を許可してください。この権限がないとグローバルホットキー（Ctrl×2）が動作しません。
 
 ## アーキテクチャ
 

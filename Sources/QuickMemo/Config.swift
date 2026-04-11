@@ -9,7 +9,7 @@ struct Config: Codable {
 
     static let shared: Config = {
         let configPath = FileManager.default.homeDirectoryForCurrentUser
-            .appendingPathComponent(".config/inputbuffer/config.json")
+            .appendingPathComponent(".config/quickmemo/config.json")
         guard let data = try? Data(contentsOf: configPath),
               let config = try? JSONDecoder().decode(Config.self, from: data) else {
             return Config()
@@ -18,7 +18,7 @@ struct Config: Codable {
     }()
 
     init(
-        historyDirectory: String = "~/Dropbox/inputbuffer",
+        historyDirectory: String = "~/Dropbox/quickmemo",
         fontName: String = "UDEV Gothic NF",
         fontSize: CGFloat = 20,
         backgroundOpacity: Double = 0.7
