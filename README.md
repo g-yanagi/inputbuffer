@@ -20,7 +20,7 @@ macOS メニューバー常駐のテキスト入力バッファ。**Ctrl を素�
 | **Cmd+V/C/X/A/Z** | ペースト / コピー / カット / 全選択 / アンドゥ |
 
 - IME の状態に応じてカーソル色が変化（英数: シアン、日本語: オレンジ）
-- 入力履歴は `~/Dropbox/quickmemo/` にタイムスタンプ付きテキストファイルとして保存（設定で変更可）
+- 入力履歴は `~/quickmemo/` にタイムスタンプ付きテキストファイルとして平文保存されます（設定で変更可）。ディレクトリは `0700`、ファイルは `0600` で作成されますが、**パスワードや機密情報を入力しないでください**。保持件数を超えた古い履歴は自動削除されます。
 
 ## ビルドと実行
 
@@ -48,19 +48,23 @@ Release ビルドした実行ファイルを `.app` バンドルとして `.buil
 
 ```json
 {
-  "historyDirectory": "~/Dropbox/quickmemo",
+  "historyDirectory": "~/quickmemo",
   "fontName": "UDEV Gothic NF",
   "fontSize": 20,
-  "backgroundOpacity": 0.7
+  "backgroundOpacity": 0.7,
+  "doubleCtrlInterval": 0.3,
+  "maxHistoryCount": 1000
 }
 ```
 
 | キー | 説明 | デフォルト |
 |---|---|---|
-| `historyDirectory` | 履歴ファイルの保存先（`~` 展開可） | `~/Dropbox/quickmemo` |
+| `historyDirectory` | 履歴ファイルの保存先（`~` 展開可） | `~/quickmemo` |
 | `fontName` | テキストバッファのフォント名 | `UDEV Gothic NF` |
 | `fontSize` | フォントサイズ（pt） | `20` |
 | `backgroundOpacity` | 背景の不透明度（`0.0`〜`1.0`） | `0.7` |
+| `doubleCtrlInterval` | Ctrl ダブルタップの検出間隔（秒、最小 `0.05`） | `0.3` |
+| `maxHistoryCount` | 履歴ファイルの保持件数上限（`0` で無制限） | `1000` |
 
 フォント名が無効な場合はシステム等幅フォントにフォールバックします。JSON が不正な場合はすべてデフォルト値で起動します。
 

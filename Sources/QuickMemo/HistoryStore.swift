@@ -15,10 +15,9 @@ final class HistoryStore: ObservableObject {
 
     private func loadAll() {
         let fm = FileManager.default
-        let dirPath = Self.directoryURL.path
+        FileService.ensureDirectory(fm: fm)
 
-        guard fm.fileExists(atPath: dirPath),
-              let files = try? fm.contentsOfDirectory(atPath: dirPath) else {
+        guard let files = try? fm.contentsOfDirectory(atPath: Self.directoryURL.path) else {
             return
         }
 

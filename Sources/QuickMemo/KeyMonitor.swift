@@ -6,7 +6,7 @@ final class KeyMonitor {
     private var runLoopSource: CFRunLoopSource?
     private var lastCtrlReleaseTime: TimeInterval = 0
     private var otherKeyPressedSinceCtrlDown = false
-    private let threshold: TimeInterval = 0.3
+    private let threshold: TimeInterval = Config.shared.doubleCtrlInterval
     var onDoubleCtrl: (() -> Void)?
 
     func start() -> Bool {
