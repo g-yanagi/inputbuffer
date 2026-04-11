@@ -10,6 +10,10 @@ STAGING_DIR=".build/dmg-staging"
 
 ./scripts/build-app.sh
 
+echo "Ad-hoc signing ${APP_DIR}..."
+codesign --force --deep --sign - "${APP_DIR}"
+codesign --verify --verbose "${APP_DIR}"
+
 echo "Staging ${STAGING_DIR}..."
 rm -rf "${STAGING_DIR}" "${DMG_PATH}"
 mkdir -p "${STAGING_DIR}"
