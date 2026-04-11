@@ -1,0 +1,42 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode.app
+
+      - name: Build DMG
+        run: ./scripts/build-dmg.sh
+
+      - name: Upload Release Asset
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: .build/QuickMemo.dmg
+          draft: false
+          prerelease: false
+          generate_release_notes: true
+          body: |
+            Unsigned build. On first launch, right-click **QuickMemo.app** and choose **Open** to bypass Gatekeeper.
+
+            Requires **Input Monitoring** permission (System Settings → Privacy & Security) for the double-Ctrl shortcut.
+
+      - name: Upload workflow artifact
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: QuickMemo-dmg
+          path: .build/QuickMemo.dmg
