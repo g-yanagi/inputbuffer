@@ -30,9 +30,22 @@ jobs:
           prerelease: false
           generate_release_notes: true
           body: |
-            Unsigned build. On first launch, right-click **QuickMemo.app** and choose **Open** to bypass Gatekeeper.
+            ## インストール
 
-            Requires **Input Monitoring** permission (System Settings → Privacy & Security) for the double-Ctrl shortcut.
+            1. `QuickMemo.dmg` をダウンロードし、`QuickMemo.app` を `/Applications` にドラッグ&ドロップ
+            2. Finder で `/Applications/QuickMemo.app` を**右クリック → 開く**
+            3. 「開発元を確認できません」ダイアログで **開く** を選択
+
+            > この DMG は ad-hoc 署名のみで、Apple Developer 証明書での署名・公証はされていません。
+            >
+            > もし「"QuickMemo" は壊れているため開けません」と表示される場合は、quarantine 属性を剥がしてください:
+            > ```sh
+            > xattr -cr /Applications/QuickMemo.app
+            > ```
+
+            ## 権限設定
+
+            初回起動時に **入力監視** の許可が必要です。**システム設定 → プライバシーとセキュリティ → 入力監視** から QuickMemo を許可してください。この権限がないと Ctrl×2 のグローバルホットキーが動作しません。
 
       - name: Upload workflow artifact
         if: github.event_name == 'workflow_dispatch'
