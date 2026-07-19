@@ -1,0 +1,284 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		10000000000000000000C001 /* QuickMemoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10000000000000000000B001 /* QuickMemoApp.swift */; };
+		10000000000000000000C002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10000000000000000000B002 /* ContentView.swift */; };
+		10000000000000000000C003 /* BufferTextView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10000000000000000000B003 /* BufferTextView.swift */; };
+		10000000000000000000C004 /* CtrlMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10000000000000000000B004 /* CtrlMonitor.swift */; };
+		10000000000000000000C005 /* MemoStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10000000000000000000B005 /* MemoStore.swift */; };
+		10000000000000000000C006 /* ClipboardService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10000000000000000000B006 /* ClipboardService.swift */; };
+		10000000000000000000C007 /* Config.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10000000000000000000B007 /* Config.swift */; };
+		10000000000000000000C008 /* FuzzyMatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10000000000000000000B008 /* FuzzyMatcher.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		10000000000000000000A006 /* QuickMemo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = QuickMemo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		10000000000000000000B001 /* QuickMemoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickMemoApp.swift; sourceTree = "<group>"; };
+		10000000000000000000B002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		10000000000000000000B003 /* BufferTextView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BufferTextView.swift; sourceTree = "<group>"; };
+		10000000000000000000B004 /* CtrlMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CtrlMonitor.swift; sourceTree = "<group>"; };
+		10000000000000000000B005 /* MemoStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemoStore.swift; sourceTree = "<group>"; };
+		10000000000000000000B006 /* ClipboardService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipboardService.swift; sourceTree = "<group>"; };
+		10000000000000000000B007 /* Config.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Config.swift; sourceTree = "<group>"; };
+		10000000000000000000B008 /* FuzzyMatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = FuzzyMatcher.swift; path = ../Sources/QuickMemo/FuzzyMatcher.swift; sourceTree = SOURCE_ROOT; };
+		10000000000000000000B009 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		10000000000000000000B00A /* Local.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Local.xcconfig; path = Local.xcconfig; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		10000000000000000000A0AE /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		10000000000000000000A002 = {
+			isa = PBXGroup;
+			children = (
+				10000000000000000000A004 /* QuickMemoiOS */,
+				10000000000000000000B008 /* FuzzyMatcher.swift */,
+				10000000000000000000B00A /* Local.xcconfig */,
+				10000000000000000000A003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		10000000000000000000A003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				10000000000000000000A006 /* QuickMemo.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		10000000000000000000A004 /* QuickMemoiOS */ = {
+			isa = PBXGroup;
+			children = (
+				10000000000000000000B001 /* QuickMemoApp.swift */,
+				10000000000000000000B002 /* ContentView.swift */,
+				10000000000000000000B003 /* BufferTextView.swift */,
+				10000000000000000000B004 /* CtrlMonitor.swift */,
+				10000000000000000000B005 /* MemoStore.swift */,
+				10000000000000000000B006 /* ClipboardService.swift */,
+				10000000000000000000B007 /* Config.swift */,
+				10000000000000000000B009 /* Info.plist */,
+			);
+			path = QuickMemoiOS;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		10000000000000000000A005 /* QuickMemoiOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 10000000000000000000A008 /* Build configuration list for PBXNativeTarget "QuickMemoiOS" */;
+			buildPhases = (
+				10000000000000000000A0AD /* Sources */,
+				10000000000000000000A0AE /* Frameworks */,
+				10000000000000000000A0AF /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = QuickMemoiOS;
+			productName = QuickMemoiOS;
+			productReference = 10000000000000000000A006 /* QuickMemo.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		10000000000000000000A001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2650;
+				LastUpgradeCheck = 2650;
+				TargetAttributes = {
+					10000000000000000000A005 = {
+						CreatedOnToolsVersion = 26.5;
+					};
+				};
+			};
+			buildConfigurationList = 10000000000000000000A007 /* Build configuration list for PBXProject "QuickMemoiOS" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 10000000000000000000A002;
+			productRefGroup = 10000000000000000000A003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				10000000000000000000A005 /* QuickMemoiOS */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		10000000000000000000A0AF /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		10000000000000000000A0AD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				10000000000000000000C001 /* QuickMemoApp.swift in Sources */,
+				10000000000000000000C002 /* ContentView.swift in Sources */,
+				10000000000000000000C003 /* BufferTextView.swift in Sources */,
+				10000000000000000000C004 /* CtrlMonitor.swift in Sources */,
+				10000000000000000000C005 /* MemoStore.swift in Sources */,
+				10000000000000000000C006 /* ClipboardService.swift in Sources */,
+				10000000000000000000C007 /* Config.swift in Sources */,
+				10000000000000000000C008 /* FuzzyMatcher.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		10000000000000000000A009 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		10000000000000000000A00A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		10000000000000000000A00B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 10000000000000000000B00A /* Local.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_ASSET_SYMBOLS = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = QuickMemoiOS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.quickmemo.ios;
+				PRODUCT_NAME = QuickMemo;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 2;
+			};
+			name = Debug;
+		};
+		10000000000000000000A00C /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 10000000000000000000B00A /* Local.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_ASSET_SYMBOLS = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = QuickMemoiOS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.quickmemo.ios;
+				PRODUCT_NAME = QuickMemo;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 2;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		10000000000000000000A007 /* Build configuration list for PBXProject "QuickMemoiOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				10000000000000000000A009 /* Debug */,
+				10000000000000000000A00A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		10000000000000000000A008 /* Build configuration list for PBXNativeTarget "QuickMemoiOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				10000000000000000000A00B /* Debug */,
+				10000000000000000000A00C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 10000000000000000000A001 /* Project object */;
+}

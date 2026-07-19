@@ -4,3 +4,12 @@
 xcuserdata/
 DerivedData/
 .DS_Store
+
+# iOS app: keep the hand-authored Xcode project, ignore its build output.
+!ios/QuickMemoiOS.xcodeproj/
+!ios/QuickMemoiOS.xcodeproj/**
+ios/build/
+# ...but never the per-user Xcode state re-included by the negation above.
+ios/**/xcuserdata/
+# Local signing config holds a personal Team ID — keep it out of git.
+ios/Local.xcconfig
